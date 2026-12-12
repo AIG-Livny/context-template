@@ -4,7 +4,7 @@
 
 <one paragraph: which command drives the environment, where it lives on disk, what it starts, and which
 checkout it applies to. If part of this tool is shared by several projects in this KB, that half is
-documented once in `../../tools/<shared tool>.md` and this file holds only what differs here — do not restate
+documented once in the shared `tools/` of this KB and this file holds only what differs here — do not restate
 it.>
 
 ## Start / stop

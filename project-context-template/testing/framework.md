@@ -20,7 +20,7 @@ Which suites the default command runs and which ones it silently skips (includin
 TODO: fill
 ```
 - Where the log of a run lands, in which encoding, and which file is truncated by the runner.
-- Build and test must never be issued in one parallel batch (`../../INDEX.md` § Verification).
+- Build and test must never be issued in one parallel batch (`<up>../INDEX.md` § Verification).
 
 ## Did it really run?
 <the signature: a line in the log, a counter in a summary, an artifact's timestamp, a row in a table. Name

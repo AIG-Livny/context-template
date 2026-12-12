@@ -1,7 +1,7 @@
 # _template — a business module (`domain/<module>.md`)
 
 > Read when: you are deciding how to document one module or subsystem. Copy me to `domain/<module>.md`,
-> fill it in, delete me if unused, and add a row to `map/file-map.md`.
+> fill it in, delete me if unused, and add a row to `../map/file-map.md`.
 
 One file per module: a business object, a subsystem, a flow that has a name in the team's language. The test
 for a new file is "does the agent arrive here with its own question?" — if the question belongs to a
@@ -38,7 +38,7 @@ there is no lifecycle.>
 <only the ones local to this module; anything another module must respect goes to `invariants.md`.>
 
 ## Related
-<adjacent modules, the contract it implements (`../api/…`), the cross-module rules it must obey.>
+<adjacent modules, the contract it implements (`<up>api/…`), the cross-module rules it must obey.>
 
 ## Pitfalls
 - <one line each: "X silently does Y — do Z".>

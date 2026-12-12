@@ -33,6 +33,9 @@ Before writing, answer all three; one "no" means do not write it:
   There is no journal in the KB and no file for one.
 - Restatements of another file — link it (`see domain/<module>.md`) instead.
 - Generic engineering knowledge the model already has.
+- New files nobody asked for: a changelog, a dashboard, an index generator, a per-session log, a second
+  "AI instructions" file per project. The machinery is `INDEX.md` + `rules/` + one
+  `<ctx>/map/file-map.md` per context, and the validator is one silent script.
 - Line numbers as truth: cite path + function name; a line number is a hint and drifts.
 
 ### The anti-bloat budget
@@ -61,7 +64,10 @@ Budgets are ceilings for *useful* content, not targets to fill. A shorter file t
 a success; a complete file nobody can read in one read is a failure.
 
 ## File anatomy
-Every context file has the same shape:
+Every context file has the same shape. Spell a path relative to the file that names it: a file in a
+subdirectory reaches a sibling folder with `../`, the way a shell would. The one exception is the rows of the
+context map — they are read from the context root, because the map lists the whole context at once from the
+folder the map itself sits in.
 
 ```
 # <Title>
@@ -114,7 +120,7 @@ leave a copy in both.
    context links to that section and records only its own side.
 
 ## How to write
-- KB language: `rules/conventions.md` § Decide once per KB.
+- KB language: `conventions.md` § Decide once per KB.
 - Short sections with headings; tables for mappings; fenced code for exact snippets.
 - Cite sources: repo-relative path plus the function or section name.
 - Paste at most 5-15 lines of code — only the instructive part. Prefer a table of names to a code dump.
@@ -122,7 +128,7 @@ leave a copy in both.
 - **One canonical home per fact.** Other files link to it, never copy it.
 - **Read the section you are about to change, not just grep it.** If the fact is there, correct it in place
   and say so; never quote a rule (a limit, a flag, a path) from memory
-  (`INDEX.md` § Read before you act).
+  (`../INDEX.md` § Read before you act).
 - Never delete knowledge you have not proven wrong; correct it in place and note the correction.
 - Keep `<ctx>/map/file-map.md` in sync — it is the only file listing of a context: every context file has exactly
   one row with its trigger; every source file you learned about gets a line.
@@ -151,18 +157,18 @@ After any batch of edits run `python3 <kb>/scripts/kb_check.py [kb-root]` (silen
 otherwise it prints `file:line: problem` lines and exits 1; the default root is the directory above
 `scripts/`). It audits:
 - every doc reference in backticks resolves — tried relative to the referencing file, then to `<ctx>`, then
-  to `<kb>`, and a bare `README.md` against the checkout registered for that context in `INDEX.md`;
+  to `<kb>`, and a bare `README.md` against the checkout registered for that context in `../INDEX.md`;
 - every `§ Heading` reference names a heading that exists in the target (a reference to the current file is
   allowed; the nearest preceding doc wins);
 - `<ctx>/map/file-map.md` § Context files has exactly one row per context file — no missing file, no missing
   row, no duplicate row;
-- every `*-context` directory is registered in `INDEX.md` § Contexts in this KB;
+- every `*-context` directory is registered in `../INDEX.md` § Contexts in this KB;
 - every context file carries the `> Read when:` trigger on its second line;
 - no broken markdown table row (a line that starts with `|` must end with `|`);
 - no duplicated word (`the the`) — the usual scar of a hand-joined sentence.
 
 Fix the KB when it complains; change the checker only when it is provably wrong. Then **commit `<kb>`** — it
-is the only repository you commit in (`INDEX.md` § Version control); never leave knowledge uncommitted.
+is the only repository you commit in (`../INDEX.md` § Version control); never leave knowledge uncommitted.
 
 The checker is plain UTF-8 Python 3, stdlib only, with no configuration beyond the root argument, so it is
 safe to extend — keep it silent on success. Placeholders written as `<something>` are ignored by it on

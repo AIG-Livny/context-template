@@ -11,7 +11,7 @@ possible. This is the paragraph an agent reads to know whether it is in the righ
 | Language / framework | TODO: fill |
 | Storage | TODO: fill |
 | Messaging / protocols | TODO: fill |
-| Build | TODO: fill → `project/commands.md` |
+| Build | TODO: fill → `commands.md` |
 
 ## Directory map
 | Path | Contents |
@@ -43,8 +43,8 @@ keep each hop verifiable against the code.>
 | TODO: fill | | where the values come from, which ones are secrets, and where they are **not** written |
 
 ## Related context
-Commands: `project/commands.md` · Conventions: `project/conventions.md` · Contracts: `api/` · Tests:
-`testing/framework.md` · Ownership: `map/file-map.md`
+Commands: `commands.md` · Conventions: `conventions.md` · Contracts: `api/` · Tests:
+`../testing/framework.md` · Ownership: `../map/file-map.md`
 
 ## Pitfalls
 - TODO: fill — one line each, in the shape "X looks like Y but is Z".

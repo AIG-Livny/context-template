@@ -1,10 +1,12 @@
-# <kb name> — Index (project-agnostic)
+# <kb name> — Index
 
 > Read when: any session in any project covered by this KB. This file is the whole entry point: boot
 > sequence **and** the mandatory working discipline. Read it once per session; there is no second rules file.
 
 `<kb>` = this directory — the shared root. `<ctx>` = one project's context directory inside it; § Contexts
-in this KB below lists them.
+in this KB below lists them. **A KB of one project has no wrapper: there `<ctx>` is `<kb>` itself**, and
+the file map sits in this folder rather than in a subdirectory. `scripts/kb_check.py` uses exactly that
+file to tell the two shapes apart; everything else in this file reads the same in both.
 
 ## Boot sequence (MANDATORY)
 1. Read § Working discipline below — mandatory in every session, including short ones.
@@ -149,19 +151,24 @@ row; a row containing `<` is treated as unfilled and is skipped by the validator
 | `<name>-context/` | one line: what this project is and who calls it | `<path to the checkout>` |
 
 ## Adding a project context
-`<name>` is lowercase kebab-case; the directory is always named `<name>-context` (the validator audits
-directories matching `*-context`). One project on its own: `./install.sh single <name> --repo <path> --agents`
-(names the KB and builds its context). An existing context or a whole other KB joining this one:
-`./install.sh import <src>` — that is how a single-project KB grows into a multi-project one.
+`<name>` is lowercase kebab-case. The tool is not in this folder — it lives in the template folder and acts
+on this KB from wherever you run it, so `create.sh` below means `<path to template>/create.sh` and the KB is
+either your current directory or the one you name with `--kb`.
 
-1. `./install.sh new <name> --repo <path-to-checkout> --agents` — from the KB root. It copies
-   `project-context-template`, substitutes the project name and the repo path (both absolute, derived from
-   where this KB actually lives), adds the row to the table above, writes the AGENTS.md directive into the
-   project repo, runs `scripts/kb_check.py` and prints what is left to fill. Doing it by hand is the same
-   five steps without the substitutions.
-2. Follow `<name>-context/_INIT.md`: fill `<name>-context/INDEX.md` (quick facts) and
-   `<name>-context/map/file-map.md` from the code, then delete `<name>-context/_INIT.md`. Do **not** copy
-   the working discipline or `rules/knowledge.md` — both are read from here.
-3. Project-specific rules about the sources go to `<name>-context/rules/`; only the project-specific half of
-   its dev environment goes to `<name>-context/tools/`, the shared half to `tools/<shared tool>.md`.
-4. `./install.sh check <name>` (validator + unfilled spots), then commit `<kb>`.
+```bash
+<template>/create.sh new <name> --repo <path-to-checkout> --agents --kb "<kb>"
+<template>/create.sh grow "<Complex name>" --kb "<kb>"      # this one-project KB gains a second project
+<template>/create.sh import <context-or-kb> --into "<kb>"   # an existing context joins this KB
+<template>/create.sh check [name] --kb "<kb>"               # validator + every unfilled spot
+```
+
+`new` exists only in a complex: it copies the skeleton to `<name>-context/`, substitutes the project name and
+the checkout path, adds the row to the table above, writes the `AGENTS.md` directive into the project repo and
+runs the validator. In a one-project KB `new` refuses and points at `grow`, which moves the project down into
+`<name>-context/`, splits `INDEX.md` at the `<!-- project sections -->` marker and re-points references that
+now leave the context — one step, then the KB is a complex.
+
+Afterwards: follow `<ctx>/_INIT.md` (fill the index and the file map from the code, delete what you do not
+need, then delete it), and **do not** copy the working discipline or `rules/knowledge.md` into the
+context — both are read from here. Project-specific rules about the sources belong in `<ctx>/rules/`; only
+the project-specific half of its dev environment in `<ctx>/tools/`, the shared half in `tools/`.

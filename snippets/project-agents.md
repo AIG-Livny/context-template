@@ -6,7 +6,7 @@
 ## How to install it
 
 ```bash
-./install.sh new <name> --repo <path-to-checkout> --agents
+./create.sh new <name> --repo <path-to-checkout> --agents
 ```
 
 It appends the block from `agents-block.md` to `<repo>/AGENTS.md` with the real paths substituted, and refuses
@@ -34,13 +34,12 @@ not just the folder: naming a directory is only useful when the file inside says
 
 ## Minimal variant
 For a repo whose agents are already told the drill elsewhere, three lines are enough — the paths are what
-matters, and `install.sh` prints them:
+matters, and `create.sh` prints them:
 
 ```markdown
 <!-- context: <name>-context -->
 # <project> — agent directives
-Context: `<KB>/<name>-context`. Read its `INDEX.md`, then one file from `map/file-map.md`, before you touch
-code. Obey `<name>-context/rules/` before editing sources. Never commit in this repo; commit durable
+Context: `<CTXDIR>`. Read `<ENTRY>`, then one row of `<MAP>`, before you touch code. Obey `<name>-context/rules/` before editing sources. Never commit in this repo; commit durable
 findings into `<KB>` (after `scripts/kb_check.py` passes), never push.
 ```
 

@@ -35,11 +35,11 @@ Which error kinds must never be collapsed into one another, and where the mappin
 
 ## Naming and generated code
 - Naming patterns worth knowing: files, classes, test names, generated artifacts.
-- Which files are generated and must be edited at their source instead — link `rules/source-files.md`.
+- Which files are generated and must be edited at their source instead — link `../rules/source-files.md`.
 
 ## Language in this repo (descriptive — do not "fix")
 <what language comments, logs and user-visible texts use today. Record it so nobody "translates" it; the
-portable rule for dev-tool output is `../../rules/conventions.md`.>
+portable rule for dev-tool output is `<up>../rules/conventions.md`.>
 
 ## Pitfalls
 - TODO: fill — the conventions that break silently when ignored.

@@ -4,21 +4,21 @@
 
 The single file listing of this context. § Context files is what the boot sequence sends you to;
 § Source files maps repo paths to the context file that explains them. Keep both in sync — one row per
-context file, one line per source file you learned about (`../rules/knowledge.md`).
+context file, one line per source file you learned about (`<up>rules/knowledge.md`).
 
 Legend: `→` points at the context file that explains the area. **Every path in § Context files is relative to
 the context directory (the one holding `INDEX.md`), not to this `map/` file** — so `project/overview.md` is a file
-of this context and `../INDEX.md` is the shared KB root.
+of this context and `<up>INDEX.md` is the shared KB root.
 
 ## Context files
 Pick exactly **one** row.
 
 | File | Read when |
 |---|---|
-| `../INDEX.md` | Any session — boot sequence + mandatory working discipline; shared by every context |
-| `../rules/knowledge.md` | You learned something durable and want to record it (shared, portable) |
-| `../rules/conventions.md` | You write or change a dev tool / anything that prints to a console (shared, portable) |
-| `../tools/<shared tool>.md` | Shared dev tool used by several projects — delete this row if this KB has none |
+| `<up>INDEX.md` | Any session — boot sequence + mandatory working discipline; shared by every context |
+| `<up>rules/knowledge.md` | You learned something durable and want to record it (shared, portable) |
+| `<up>rules/conventions.md` | You write or change a dev tool / anything that prints to a console (shared, portable) |
+| `<up>tools/<shared tool>.md` | Shared dev tool used by several projects — delete this row if this KB has none |
 | `map/file-map.md` | Finding which source file owns a feature, or listing this context |
 | `project/overview.md` | Big picture: role, stack, directories, entry points, processes, data flows, environments |
 | `project/commands.md` | Build / run / stop / migrate / reach a database — the commands themselves |

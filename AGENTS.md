@@ -1,26 +1,34 @@
-# Directive — working in this knowledge base
+# Directive — this folder is the template
 
-This repository is a **KB**: context files for AI agents. It is not application code and it is not
-documentation for humans. Read `<kb>/INDEX.md` before doing anything here: it carries the boot sequence and
-the working discipline every context file relies on.
+The skeleton knowledge bases are built from — not a KB: nothing to fill in here, and every edit changes the
+KBs built afterwards. Keep it generic: no machine paths, no project names.
 
-Hard rules, in short:
+```bash
+./create.sh                                   # asks: one or several → name → folder → per project:
+                                              #   checkout, one line, AGENTS.md?
+./create.sh ~/dev/parser --project parser --repo ~/src/parser --agents
+./create.sh help                              # new · grow · import · check · kb
+```
 
-1. **Entry point.** `<kb>/INDEX.md` → `<ctx>/INDEX.md` → exactly one file from `<ctx>/map/file-map.md`.
-   Never read a whole context directory.
-2. **This is the only repository you commit in.** Small focused commits, one topic each, after
-   `python3 scripts/kb_check.py` exits 0. Never push. Never commit in a project repository — there show the
-   diff and stop.
-3. **Edit, do not append.** Read the section you are about to change; correct it in place; never add a fact
-   that already exists elsewhere (link instead); never report existing content as new.
-4. **Write less, not more.** The gate, the size budgets and the deletion rules are in
-   `rules/knowledge.md`. A note that only records what you did is not knowledge — do not write it.
-5. **Keep the index honest.** A new context file needs its row in `<ctx>/map/file-map.md` § Context files;
-   a new context needs its row in `INDEX.md` § Contexts in this KB.
+The script is never copied into a KB: it acts on one from this folder, by current directory or `--kb <path>`.
 
-Creating a context? Run `./install.sh new <name> --repo <path> --agents` — it does the copying,
-substitution, registration and validation in one pass; `./install.sh check` re-runs the checks. Do not copy
-folders by hand and do not invent your own layout.
+What a copy takes with it, and what stays:
 
-Working on a *project* rather than on the KB? The block that belongs in the project's own `AGENTS.md` is in
-`snippets/agents-block.md` (`snippets/project-agents.md` explains it).
+- root files — `INDEX.md`, `AGENTS.kb.md` (installed as the KB's `AGENTS.md`), `rules/`, `scripts/`,
+  `snippets/`, `tools/`, `.gitignore`
+- `project-context-template/**` — the context skeleton: merged **into the KB folder** when the KB is one
+  project, copied to `<name>-context/` when it is a complex
+- stays here — `README.md` (the human doc of this folder), `create.sh`, `project-context-template/` (a KB
+  never needs it: the script copies from here), `AGENTS.md` (this file)
+
+Placeholders create.sh substitutes — keep the exact spellings:
+
+- `<project>` `<repo>` `<kb name>` `<toolbin>` (the absolute path of this script)
+- `<up>` — one level up in a complex, **nothing** in a one-project KB; that is the only difference between
+  the two shapes, so a context file is written once and fits both
+- `@KB@ @CTX@ @CTXDIR@ @ENTRY@ @MAP@ @SRULES@ @PROJECT@ @REPO@` in `snippets/agents-block.md`
+- `scripts/kb_check.py` ignores anything inside `<…>` and inside fenced code, so a skeleton stays clean
+
+`project-context-template/INDEX.md` holds only the project's own sections: a one-project KB gets them
+appended under the `<!-- project sections -->` marker in its `INDEX.md`, and `grow` splits them back out when
+the KB gains a second project.

@@ -1,7 +1,7 @@
 # _template — a wire format (`protocols/<name>.md`)
 
 > Read when: you are deciding whether this project needs a `protocols/` file. Copy me to
-> `protocols/<name>.md`, fill it in, delete me if unused, and add a row to `map/file-map.md`.
+> `protocols/<name>.md`, fill it in, delete me if unused, and add a row to `../map/file-map.md`.
 
 Create this only when bytes cross a boundary in a format the code has to obey exactly: a binary frame, a
 legacy text protocol, a checksum, a fixed-width record, an envelope another system parses. Field-by-field

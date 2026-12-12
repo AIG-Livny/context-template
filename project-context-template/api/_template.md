@@ -1,7 +1,7 @@
 # _template — an interface contract (`api/<name>.md`)
 
 > Read when: you are deciding how to document one interface of this project. Copy me to `api/<name>.md`,
-> fill it in, delete me if unused, and add a row to `map/file-map.md`.
+> fill it in, delete me if unused, and add a row to `../map/file-map.md`.
 
 One file per interface the project exposes or consumes across a boundary a caller can see: an HTTP API, a
 queue payload, a CLI surface, a file format another system reads. Split it when callers ask unrelated
@@ -34,7 +34,7 @@ One line each: the verb, whether it is public / internal / debug, cached, idempo
 |---|---|---|
 
 ## Related
-<the implementation files in `map/file-map.md`, the converter between this contract and the internal model,
+<the implementation files in `../map/file-map.md`, the converter between this contract and the internal model,
 and the other project's context that owns the same contract on its side.>
 
 ## Pitfalls

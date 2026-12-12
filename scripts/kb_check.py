@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """KB audit (`<kb>/scripts/kb_check.py`).
 
+Two shapes: a complex keeps one `<name>-context/` per project under a root holding the shared discipline;
+a one-project KB has no wrapper — its context files (map/, project/, domain/, …) sit in the KB folder, and
+`map/file-map.md` there is what marks the shape. The KB's own docs (`rules/knowledge.md`, `rules/conventions.md`,
+`scripts/`, `snippets/`, `AGENTS.md`) are machinery, never context files.
+
   1. every `*.md` reference in a context file resolves (KB-relative, ctx-relative, repo README, ~ path);
   2. every `§ Heading` reference matches a real heading in the target file;
   3. `<ctx>/map/file-map.md` § Context files lists every context file exactly once;
@@ -28,9 +33,18 @@ OK_REPEATS = {"that that", "had had", "has has", "very very", "so so", "will wil
 
 CTXES = sorted(os.path.basename(d) for d in glob.glob(os.path.join(KB, '*-context'))
                if os.path.isfile(os.path.join(d, 'INDEX.md')))
-if not CTXES:
-    sys.exit(f"no *-context directory with an INDEX.md under {KB} — "
-           f"create one: cp -r project-context-template <name>-context")
+FLAT = os.path.isfile(os.path.join(KB, 'map', 'file-map.md'))   # one project: the KB folder IS the context
+if not CTXES and not FLAT:
+    sys.exit(f"{KB}: neither a complex (no *-context/ with an INDEX.md) nor a one-project KB "
+             f"(no map/file-map.md) — build it with <template>/create.sh")
+
+# the KB's own machinery: in a one-project KB it shares the folder with the context files and is not mapped
+MACH_DIRS = ('.git', 'scripts', 'snippets', 'project-context-template')
+MACH_FILES = ('README.md', 'AGENTS.md')
+SHARED_RULES = ('rules/knowledge.md', 'rules/conventions.md')
+
+def is_machinery(rel):
+    return rel.split(os.sep)[0] in MACH_DIRS or os.path.basename(rel) in MACH_FILES or rel in SHARED_RULES
 
 files = [f for f in sorted(glob.glob(KB + '/**/*.md', recursive=True)) if '/.git/' not in f]
 if not files:
@@ -137,6 +151,8 @@ def needs_trigger(rel):
     b = os.path.basename(rel)
     if b.startswith('_') or b in ('README.md', 'AGENTS.md'):
         return False
+    if FLAT:
+        return rel == 'INDEX.md' or not is_machinery(rel)
     return rel == 'INDEX.md' or rel.split(os.sep)[0] in CTXES + ['rules', 'tools', 'snippets']
 
 for f in files:
@@ -181,31 +197,46 @@ for f in files:
         if len(nz) < 2 or not nz[1].lstrip().startswith('> Read when:'):
             problems.append(f'{rel}: "> Read when:" must be the second line (title first)')
 
-for ctx in CTXES:
-    d = os.path.join(KB, ctx)
+units = [(c, os.path.join(KB, c)) for c in CTXES]
+if FLAT:
+    units.append(('.', KB))          # the root is audited as its own context
+
+for ctx, d in units:
+    label = '' if ctx == '.' else ctx + '/'
+    here = '' if ctx == '.' else ctx
     mapf = os.path.join(d, 'map/file-map.md')
     if not os.path.isfile(mapf):
-        problems.append(f'{ctx}: no map/file-map.md — every context needs exactly one')
+        problems.append(f'{label}no map/file-map.md — every context needs exactly one')
         continue
     txt = open(mapf, encoding='utf-8').read()
     if '## Context files' not in txt:
-        problems.append(f'{ctx}/map/file-map.md: no "## Context files" section')
+        problems.append(f'{label}map/file-map.md: no "## Context files" section')
         continue
     body = txt.split('## Context files', 1)[1].split('\n## ')[0]
     rows = [r for r in re.findall(r'^\|\s*`([^`]+\.md)`\s*\|', body, re.M) if '<' not in r]
     for r in rows:
-        if not try_file(r, d, ctx):
-            problems.append(f'{ctx}/map/file-map.md: row without a file -> {r}')
+        if not try_file(r, d, here):
+            problems.append(f'{label}map/file-map.md: row without a file -> {r}')
     listed = {os.path.normpath(os.path.join(d, r)) for r in rows if not r.startswith('../')}
-    on_disk = {os.path.normpath(os.path.join(r, x))
-               for r, _, fs in os.walk(d) for x in fs
-               if x.endswith('.md') and not x.startswith('_')
-               and '/map/' not in os.path.join(r, x)
-               and os.path.join(r, x) != os.path.join(d, 'INDEX.md')}
+    on_disk = set()
+    for r, sub, fs in os.walk(d):
+        top = os.path.relpath(r, d).split(os.sep)[0]
+        if top != '.' and top in MACH_DIRS:
+            continue
+        for x in fs:
+            if not x.endswith('.md') or x.startswith('_'):
+                continue
+            full = os.path.normpath(os.path.join(r, x))
+            prel = os.path.relpath(full, d).replace(os.sep, '/')
+            if prel == 'INDEX.md' or prel.startswith('map/'):
+                continue
+            if ctx == '.' and is_machinery(prel):
+                continue
+            on_disk.add(full)
     for x in sorted(on_disk - listed):
-        problems.append(f'{ctx}: context file with no file-map row -> {os.path.relpath(x, d)}')
+        problems.append(f'{label}context file with no file-map row -> {os.path.relpath(x, d)}')
     for x in sorted({r for r in rows if rows.count(r) > 1}):
-        problems.append(f'{ctx}: duplicate file-map row -> {x}')
+        problems.append(f'{label}duplicate file-map row -> {x}')
 
 if problems:
     print('\n'.join(sorted(set(problems))))

@@ -4,9 +4,8 @@
 
 Knowledge base for AI agents working on **<project>** (repo `<repo>`). Written for machines, not for humans.
 
-Everything project-agnostic (boot sequence, working discipline, recording rules, search strategy) lives one
-level up: `../INDEX.md` and `../rules/knowledge.md`. Pick the one file you need from
-`map/file-map.md` § Context files.
+Everything project-agnostic (boot sequence, working discipline, recording rules, search strategy) lives in
+`<up>INDEX.md` and `<up>rules/knowledge.md`. Pick the one file you need from `map/file-map.md` § Context files.
 
 ## Read in this order
 1. § Quick facts below — the handful of facts that change how you work here.
@@ -15,7 +14,7 @@ level up: `../INDEX.md` and `../rules/knowledge.md`. Pick the one file you need 
 3. Before reading or editing sources: `rules/source-files.md` (encodings, generated files, forbidden tools).
 
 ## Quick facts
-Budget: ≤ 10 bullets, ≤ 2 lines each (`../rules/knowledge.md` § Size budgets). Each bullet ends with the file
+Budget: ≤ 10 bullets, ≤ 2 lines each (`<up>rules/knowledge.md` § Size budgets). Each bullet ends with the file
 that owns the detail; the bullet is the warning, the file is the explanation.
 
 - TODO: fill — how to build and run here, and what it costs (time, containers) → `tools/dev-environment.md`

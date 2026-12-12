@@ -5,7 +5,7 @@
 The rules that decide **how** a source file may be touched. Getting one of them wrong corrupts files without
 any error message, so this file is read before the first edit, not after the first broken diff.
 
-Delete this file — and say so in `INDEX.md` § Quick facts — when none of the below applies: the sources are
+Delete this file and its row in `../map/file-map.md` when none of the below applies: the sources are
 plain UTF-8, nothing is generated, and the normal file tools are safe. A file like this one earns its place
 only by holding a trap.
 

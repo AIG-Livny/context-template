@@ -29,12 +29,12 @@ information.
   means "read the details there". One arrow per row is enough.
 - `§ Heading` references a section of the same file or of the linked file. The validator checks it: link
   sections that exist and name them exactly as written.
-- `TODO: verify <what>` marks an unproven claim (budget: `rules/knowledge.md` § Staleness). `TODO: fill`
+- `TODO: verify <what>` marks an unproven claim (budget: `knowledge.md` § Staleness). `TODO: fill`
   marks template scaffolding and must not survive into a real context.
 - Exact literals — commands, flags, paths, table and column names, error codes — in backticks, verbatim from
   the source.
 - File names: `kebab-case`, one topic per file, in the directory assigned by
-  `rules/knowledge.md` § Where to write.
+  `knowledge.md` § Where to write.
 - Dates are absolute (`2026-12-04`), never "recently" or "last sprint".
 
 ## Output language of tools
@@ -52,4 +52,4 @@ information.
 | One project's rules about its own sources (encoding, generated files, formatter) | `<ctx>/rules/<tool>.md` |
 | A decision only one tool makes | `<ctx>/tools/<tool>.md` |
 
-Related: `INDEX.md` § Version control (commit only in `<kb>`, never in a project repo, never push).
+Related: `../INDEX.md` § Version control (commit only in `<kb>`, never in a project repo, never push).
